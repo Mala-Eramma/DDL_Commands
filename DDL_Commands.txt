@@ -1,0 +1,289 @@
+
+Create a new database named company_db and use it for the subsequent tasks
+
+ MySQL  localhost:33060+ ssl  SQL > create database company_db;
+Query OK, 1 row affected (0.0543 sec)
+ MySQL  localhost:33060+ ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| college_db         |
+| company_db         |
+| information_schema |
+| my_data            |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+
+
+2.Create the following tables:
+2.1.employees with columns id, name, department_id, and salary
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > create table employees(emp_id int,emp_name varchar(50),department_id int,emp_salary decimal(17,2));
+Query OK, 0 rows affected (0.1006 sec)
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| emp_id        | int           | YES  |     | NULL    |       |
+| emp_name      | varchar(50)   | YES  |     | NULL    |       |
+| department_id | int           | YES  |     | NULL    |       |
+| emp_salary    | decimal(17,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+
+2.2.departments with columns id, name, and location
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > create table departments(department_id int,department_name varchar(20),location varchar(40));
+Query OK, 0 rows affected (0.0994 sec)
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | YES  |     | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| location        | varchar(40) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+
+2.3.projects with columns id, name, department_id, and budget
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > create table projects(pr_id int,pr_name varchar(60),department_id int,pr_budget decimal(40,2));
+Query OK, 0 rows affected (0.0623 sec)
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc projects;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| pr_id         | int           | YES  |     | NULL    |       |
+| pr_name       | varchar(60)   | YES  |     | NULL    |       |
+| department_id | int           | YES  |     | NULL    |       |
+| pr_budget     | decimal(40,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+
+3. Add primary key constraints to the id columns of each table
+
+ 3.1: Employees table
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table employees
+                                             -> modify emp_id int primary key;
+Query OK, 0 rows affected (0.1395 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| emp_id        | int           | NO   | PRI | NULL    |       |
+| emp_name      | varchar(50)   | YES  |     | NULL    |       |
+| department_id | int           | YES  |     | NULL    |       |
+| emp_salary    | decimal(17,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+
+ 3.2: Departments table 
+
+   
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table departments modify department_id int primary key;
+Query OK, 0 rows affected (0.0995 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | NO   | PRI | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| location        | varchar(40) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+
+  3.3: Projects table
+ 
+    
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table projects modify pr_id int primary key;
+Query OK, 0 rows affected (0.1281 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc projects;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| pr_id         | int           | NO   | PRI | NULL    |       |
+| pr_name       | varchar(60)   | YES  |     | NULL    |       |
+| department_id | int           | YES  |     | NULL    |       |
+| pr_budget     | decimal(40,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+
+
+4. Create foreign key constraints to establish relationships between employees and departments, and between projects and departments
+
+    4.1: Employees and Departments
+
+         MySQL  localhost:33060+ ssl  company_db  SQL > alter table employees add constraint fk_employees_departments foreign key (department_id) references departments(department_id);
+Query OK, 0 rows affected (0.1471 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| emp_id        | int           | NO   | PRI | NULL    |       |
+| emp_name      | varchar(50)   | YES  |     | NULL    |       |
+| department_id | int           | YES  | MUL | NULL    |       |
+| emp_salary    | decimal(17,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | NO   | PRI | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| location        | varchar(40) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+
+
+    4.2: Projects and Department
+
+
+          
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table projects add constraint fk_projects_departments foreign key (department_id) references departments(department_id);
+Query OK, 0 rows affected (0.1456 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc projects;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| pr_id         | int           | NO   | PRI | NULL    |       |
+| pr_name       | varchar(60)   | YES  |     | NULL    |       |
+| department_id | int           | YES  | MUL | NULL    |       |
+| pr_budget     | decimal(40,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+4 rows in set (0.0052 sec)
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | NO   | PRI | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| location        | varchar(40) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+       
+
+
+
+5. Create an index on the name column of the employees table
+
+
+    
+ MySQL  localhost:33060+ ssl  company_db  SQL > create index idx_employees_name on employees(emp_name);
+Query OK, 0 rows affected (0.0907 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+----------+-------+
+| Field         | Type          | Null | Key | Default  | Extra |
++---------------+---------------+------+-----+----------+-------+
+| emp_id        | int           | NO   | PRI | NULL     |       |
+| emp_name      | varchar(50)   | YES  | MUL | NULL     |       |
+| department_id | int           | YES  | MUL | NULL     |       |
+| emp_salary    | decimal(17,2) | YES  |     | 50000.00 |       |
++---------------+---------------+------+-----+----------+-------+
+    
+    
+6. Write DDL commands to modify the salary column of the employees table to have a default value of 50000
+
+       
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| emp_id        | int           | NO   | PRI | NULL    |       |
+| emp_name      | varchar(50)   | YES  |     | NULL    |       |
+| department_id | int           | YES  |     | NULL    |       |
+| emp_salary    | decimal(17,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+      
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table employees modify emp_salary decimal(17,2) default 50000;
+Query OK, 0 rows affected (0.0276 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc employees;
++---------------+---------------+------+-----+----------+-------+
+| Field         | Type          | Null | Key | Default  | Extra |
++---------------+---------------+------+-----+----------+-------+
+| emp_id        | int           | NO   | PRI | NULL     |       |
+| emp_name      | varchar(50)   | YES  |     | NULL     |       |
+| department_id | int           | YES  | MUL | NULL     |       |
+| emp_salary    | decimal(17,2) | YES  |     | 50000.00 |       |
++---------------+---------------+------+-----+----------+-------+
+      
+     
+     
+7. Write DDL commands to drop the location column from the departments table
+    
+    
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | NO   | PRI | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
+| location        | varchar(40) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table departments
+                                             -> drop column location;
+Query OK, 0 rows affected (0.1439 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc departments;
++-----------------+-------------+------+-----+---------+-------+
+| Field           | Type        | Null | Key | Default | Extra |
++-----------------+-------------+------+-----+---------+-------+
+| department_id   | int         | NO   | PRI | NULL    |       |
+| department_name | varchar(20) | YES  |     | NULL    |       |
++-----------------+-------------+------+-----+---------+-------+
+
+
+8.Write DDL commands to rename the budget column of the projects table to allocated_budget.
+   
+    
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc projects;
++---------------+---------------+------+-----+---------+-------+
+| Field         | Type          | Null | Key | Default | Extra |
++---------------+---------------+------+-----+---------+-------+
+| pr_id         | int           | NO   | PRI | NULL    |       |
+| pr_name       | varchar(60)   | YES  |     | NULL    |       |
+| department_id | int           | YES  | MUL | NULL    |       |
+| pr_budget     | decimal(40,2) | YES  |     | NULL    |       |
++---------------+---------------+------+-----+---------+-------+
+
+
+ MySQL  localhost:33060+ ssl  company_db  SQL > alter table projects
+                                             -> rename column pr_budget to allocated_budget;
+Query OK, 0 rows affected (0.0386 sec)
+
+Records: 0  Duplicates: 0  Warnings: 0
+ MySQL  localhost:33060+ ssl  company_db  SQL > desc projects;
++------------------+---------------+------+-----+---------+-------+
+| Field            | Type          | Null | Key | Default | Extra |
++------------------+---------------+------+-----+---------+-------+
+| pr_id            | int           | NO   | PRI | NULL    |       |
+| pr_name          | varchar(60)   | YES  |     | NULL    |       |
+| department_id    | int           | YES  | MUL | NULL    |       |
+| allocated_budget | decimal(40,2) | YES  |     | NULL    |       |
++------------------+---------------+------+-----+---------+-------+
+
+     
